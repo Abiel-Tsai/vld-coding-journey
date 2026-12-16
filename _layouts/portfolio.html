@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="theme-color" content="#101528">
+  {% if page.key == 'write' %}<meta name="robots" content="noindex">{% endif %}
+  <title>{{ page.title }} | My Coding Journey</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css?v={{ site.time | date: '%s' }}">
+  <script src="assets/site.js" defer></script>
+  {% if page.key == 'write' %}<script src="assets/editor.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {% if page.key == 'index' %}<script src="assets/landscape.js" defer></script>{% endif %}
+</head>
+<body class="{{ page.key }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><span aria-hidden="true">&gt;_</span> VLD <b>/</b> Coding</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      {% assign keys = 'index,course-log,reflections,evidence,learner-bio' | split: ',' %}
+      {% assign labels = 'Home,Course log,Reflections,Evidence,Learner bio' | split: ',' %}
+      {% for key in keys %}<a href="{{ key }}.html" {% if key == page.key %}aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
+    </nav>
+    <button class="theme-toggle" aria-label="Switch between light and dark themes"><span></span></button>
+  </div></header>
+  {{ content }}
+  <footer class="wrap"><span>Virtual Learning &amp; Development · 2026–27</span><a href="write.html">Write a reflection ↗</a></footer>
+</body>
+</html>

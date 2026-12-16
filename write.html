@@ -1,10 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f5f2e9"><title>Write a reflection | My Coding Journey</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css"><script src="assets/site.js" defer></script><script src="assets/editor.js?v=20261125-caption" defer></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">{ VLD }</span> My Coding Journey</a><a class="text-link" href="reflections.html">Back to journal</a><button class="theme-toggle" type="button" aria-label="Switch between light and dark themes">Theme: <span>auto</span></button></div></header>
+---
+layout: portfolio
+key: write
+title: Write a reflection
+description: "Write about a coding session and attach evidence."
+---
 <main id="main" class="page-main editor-main">
-  <header class="page-heading"><p class="eyebrow">Your writing desk</p><h1>A moment to reflect.</h1><p>Start with what happened. A useful reflection can be a few honest sentences.</p></header>
+  <header class="page-heading"><p class="eyebrow"><a href="reflections.html">← Back to journal</a></p><h1>Write a reflection</h1><p>Start with what happened. A useful reflection can be a few honest sentences.</p></header>
   <div class="editor-layout"><aside class="editor-note"><h2>From draft to journal</h2><p>Write your reflection and attach any evidence. Your draft saves in this browser.</p><p>When it’s ready, download the entry file. It contains your writing and images together. Upload that file to GitHub as <strong>Abiel-Tsai</strong>, then commit to <strong>main</strong>.</p><p>After GitHub finishes publishing, your entry appears in the journal and its images appear on the Evidence page. This usually takes a few minutes. Only accounts with repository write access can publish.</p><p>Crop screenshots to remove private information before attaching them. Published entries and images are public.</p><details><summary>Missed a session?</summary><p>Record the date you missed and say you were absent. Describe any work outside class only if you did it. Finish with a specific plan for your next session.</p></details></aside>
   <form id="reflection-form">
     <div class="editor-row"><label>Entry title<input name="title" required maxlength="120" placeholder="What clicked today?" autocomplete="off"></label><label>Date<input name="date" type="date" required></label></div>
@@ -22,5 +23,4 @@
   </form></div>
   <section id="publish-panel" class="publish-panel" hidden aria-labelledby="publish-heading"><h2 id="publish-heading">Publish your entry</h2><p id="entry-summary"></p><p id="publish-status" role="status"></p><ol class="publish-steps"><li>Download the entry file below. Your images are included inside it.</li><li>Open GitHub upload and sign in as <strong>Abiel-Tsai</strong>. Drop the downloaded <strong>.json</strong> file into the upload area. Keep the filename unchanged.</li><li>Choose <strong>Commit changes</strong> and commit directly to <strong>main</strong>. Wait a few minutes, then check your journal.</li></ol><p class="muted">Filename: <span id="entry-filename"></span></p><div class="editor-actions"><button id="download-entry" class="button primary" type="button">1. Download entry file</button><a id="github-publish" class="button secondary" href="https://github.com/Abiel-Tsai/vld-coding-journey/upload/main/_data/reflections" target="_blank" rel="noopener noreferrer">2. Open GitHub upload ↗</a><a class="text-link" href="reflections.html">Check journal</a></div><p class="muted">Downloading does not publish. Your draft stays here after publishing; clear it when you’re ready to start a new entry. If GitHub warns that the filename already exists, cancel unless you intend to replace that entry.</p></section>
   <noscript><p>The writing form needs JavaScript. You can also add an entry directly in the <a href="https://github.com/Abiel-Tsai/vld-coding-journey">GitHub repository</a>.</p></noscript>
-</main><footer><p>Virtual Learning &amp; Development, 2026–27</p><a href="reflections.html">Read the journal</a></footer>
-</body></html>
+</main>
