@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.description | escape }}">
-  <meta name="theme-color" content="#101528">
+  <meta name="theme-color" content="#080a11">
   {% if page.key == 'write' %}<meta name="robots" content="noindex">{% endif %}
   <title>{{ page.title }} | My Coding Journey</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v={{ site.time | date: '%s' }}">
+  <style>{% include portfolio.css %}</style>
   <script>
     try {
       const preference = localStorage.getItem('vld-theme');
@@ -18,18 +18,18 @@
   </script>
   <script src="assets/site.js?v={{ site.time | date: '%s' }}" defer></script>
   {% if page.key == 'write' %}<script src="assets/editor.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
-  {% unless page.key == 'write' %}<script src="assets/landscape.js?v={{ site.time | date: '%s' }}" defer></script>{% endunless %}
+  {% if page.key == 'index' %}<script src="assets/knot.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.key == 'reflections' %}<script src="assets/journal.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </head>
 <body class="{{ page.key }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="index.html"><span aria-hidden="true">&gt;_</span><strong>VLD <b>/</b> Coding</strong></a>
+    <a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>VLD Coding</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       {% assign keys = 'index,course-log,reflections,evidence,learner-bio' | split: ',' %}
       {% assign labels = 'Home,Course log,Reflections,Evidence,Learner bio' | split: ',' %}
-      {% for key in keys %}<a href="{{ key }}.html" {% if key == page.key %}aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
+      {% for key in keys %}<a href="{% if key == 'index' %}./{% else %}{{ key }}.html{% endif %}" {% if key == page.key %}aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
     </nav>
     <button class="theme-toggle" aria-label="Switch theme">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

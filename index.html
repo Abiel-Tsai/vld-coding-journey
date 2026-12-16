@@ -5,17 +5,17 @@ title: Home
 description: "A year-long record of my progress learning to code through Virtual Learning and Development."
 ---
 <main id="main">
-  <section class="hero">
-    <canvas id="landscape" width="480" height="180" aria-hidden="true"></canvas>
-    <div class="wrap hero-copy">
-      <div class="eyebrow">Independent study &nbsp; / &nbsp; 2026–27</div>
-      <h1>My coding<br>journey<span class="cursor" aria-hidden="true"></span></h1>
-      <p>I’m practicing on ZeroJudge and AtCoder. This is where I keep track of the problems I try and the fixes that finally work.</p>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Independent study · 2026–27</div>
+      <h1>My coding<br><em>journey.</em></h1>
+      <p>My notes on solving problems, getting stuck, and trying again on ZeroJudge and AtCoder.</p>
       <a class="button primary" href="reflections.html">Read reflections <span aria-hidden="true">→</span></a>
     </div>
+    <div class="art" aria-hidden="true"><canvas id="knot" width="900" height="900"></canvas></div>
   </section>
   <section class="wrap recent">
-    <div class="section-head"><h2>Latest reflections</h2><a href="reflections.html">View all ↗</a></div>
+    <div class="section-head"><h2>Latest reflections</h2><a href="reflections.html">View all →</a></div>
     {% assign notes = site.data.reflections | sort %}
     {% for item in notes reversed %}
       {% if forloop.index > 3 %}{% break %}{% endif %}

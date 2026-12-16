@@ -5,7 +5,7 @@ title: Reflections
 description: "Weekly reflections on my progress learning to code."
 ---
 <main id="main" class="page-main">
-  <header class="page-heading banner"><canvas id="landscape" width="480" height="180" aria-hidden="true"></canvas><div><h1>Reflection journal</h1><a class="button primary" href="write.html">Write a reflection ↗</a></div></header>
+  <header class="page-heading banner"><div><h1>Reflections</h1></div><a class="button primary" href="write.html">Write a reflection <span aria-hidden="true">→</span></a></header>
   {% assign reflections = site.data.reflections | sort %}
   <div class="reader">
     <nav class="archive" aria-label="Journal entries">
@@ -15,6 +15,7 @@ description: "Weekly reflections on my progress learning to code."
         {% assign note = item[1] %}
         <a href="#entry-{{ item[0] | escape }}" title="{{ note.title | escape }}">
           <time datetime="{{ note.date | escape }}">{{ note.date | date: "%b %d, %Y" }}</time>
+          <strong>{{ note.title | escape }}</strong>
           {% if note.images.size > 0 %}<span>Image</span>{% endif %}
         </a>
       {% endfor %}
