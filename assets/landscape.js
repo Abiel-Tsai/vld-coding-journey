@@ -1,23 +1,37 @@
-// Draw the valley once at pixel scale. A fixed seed keeps the ridges stable.
-(() => {
-  const c = document.getElementById('landscape').getContext('2d');
+// Render both skies once, with identical terrain for the crossfade.
+const dusk = document.getElementById('landscape');
+const day = dusk.cloneNode(false);
+day.id = 'daylight';
+dusk.after(day);
+drawValley(dusk, false);
+drawValley(day, true);
+function drawValley(canvas, daylight) {
+  const c = canvas.getContext('2d');
+  const palette = daylight ? {
+    '#846eb2':'#97b6d8','#514f99':'#648fbe','#353e81':'#417aa0',
+    '#887bc3':'#85cced','#20295a':'#285877','#0d142d':'#16334d',
+    '#090f22':'#102a44','#ffc7ad88':'#ffffff99','#ffbabc50':'#ffffff88',
+    '#ffd39d':'#fffad9'
+  } : {};
   let seed = 89;
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   function box(x,y,w,h,color) {
-    c.fillStyle = color;
+    c.fillStyle = palette[color] || color;
     c.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h));
   }
   const sky = c.createLinearGradient(0,0,0,132);
-  ['#101732','#283676','#776dc6','#ed92a2','#ffbf86'].forEach((color,i)=>sky.addColorStop(i/4,color));
+  const colors = daylight ? ['#528ed7','#75b6ef','#a7dbff','#ffe8c0','#fff3db'] : ['#101732','#283676','#776dc6','#ed92a2','#ffbf86'];
+  colors.forEach((color,i)=>sky.addColorStop(i/4,color));
   box(0,0,480,180,sky);
   for(let i=0;i<210;i++){
     const x=rand()*480,y=rand()*80;
+    if(daylight) continue;
     box(x,y,1,1,'#ffffff88');
     if(i%17===0){box(x-1,y,3,1,'#fff8de');box(x,y-1,1,3,'#fff8de');}
   }
   for(let y=-20;y<=20;y++){
     const w=Math.round(Math.sqrt(400-y*y));
-    box(332-w,79+y,w*2,1,y<6?'#fff1c7':'#ffdb9b');
+    box(332-w,(daylight?52:79)+y,w*2,1,y<6?'#fff1c7':'#ffdb9b');
   }
   for(let i=0;i<36;i++){
     const x=rand()*480,y=48+rand()*58;
@@ -68,4 +82,4 @@
   for(let x=383;x<417;x+=4)box(x,95,1,5,ink);
   for(let i=0;i<13;i++)box(406-i*2,104+i*3,4,1,ink);
   ridge([[0,148],[250,168],[303,182],[414,150],[480,138]],'#090f22',7);
-})();
+}

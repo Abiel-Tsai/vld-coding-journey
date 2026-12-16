@@ -5,24 +5,38 @@ title: Reflections
 description: "Weekly reflections on my progress learning to code."
 ---
 <main id="main" class="page-main">
-  <header class="page-heading"><p class="eyebrow">Notes from the process</p><h1>Reflection journal</h1><p>Dated notes about what I learned, what challenged me, and how I managed my own learning.</p><a class="text-link" href="write.html">Write a reflection ↗</a></header>
-  <section class="section" aria-labelledby="entries"><h2 id="entries">Journal entries</h2><div class="journal-list">
-    {% assign reflections = site.data.reflections | sort %}
+  <header class="page-heading banner"><canvas id="landscape" width="480" height="180" aria-hidden="true"></canvas><div><h1>Reflection journal</h1><a class="button primary" href="write.html">Write a reflection ↗</a></div></header>
+  {% assign reflections = site.data.reflections | sort %}
+  <div class="reader">
+    <nav class="archive" aria-label="Journal entries">
+      <h2>Sessions <small>{{ reflections.size }}</small></h2>
+      <div class="dates">
+      {% for item in reflections reversed %}
+        {% assign note = item[1] %}
+        <a href="#entry-{{ item[0] | escape }}" title="{{ note.title | escape }}">
+          <time datetime="{{ note.date | escape }}">{{ note.date | date: "%b %d, %Y" }}</time>
+          {% if note.images.size > 0 %}<span>Image</span>{% endif %}
+        </a>
+      {% endfor %}
+      </div>
+    </nav>
+    <div class="journal-list">
     {% for item in reflections reversed %}
     {% assign entry = item[1] %}
     <article class="journal-entry" id="entry-{{ item[0] | escape }}">
-      <header><div><p class="week">{% if entry.session == 'absent' %}Absent / missed session{% else %}Learning notes{% endif %}</p><h3 class="entry-title">{{ entry.title | escape }}</h3></div><time datetime="{{ entry.date | escape }}">{{ entry.date | date: "%B %-d, %Y" }}</time></header>
+      <header><time datetime="{{ entry.date | escape }}">{{ entry.date | date: "%B %-d, %Y" }}{% if entry.session == 'absent' %} · Absent{% endif %}</time><h2 class="entry-title" tabindex="-1">{{ entry.title | escape }}</h2></header>
       <div class="reflection-grid">
-        <div><h4>{% if entry.session == 'absent' %}Session note{% else %}What I worked on{% endif %}</h4><p>{{ entry.work | escape }}</p></div>
-        {% if entry.progress != empty and entry.progress %}<div><h4>Progress since last session</h4><p>{{ entry.progress | escape }}</p></div>{% endif %}
-        {% if entry.challenge != empty and entry.challenge %}<div><h4>What was difficult</h4><p>{{ entry.challenge | escape }}</p></div>{% endif %}
-        {% if entry.response != empty and entry.response %}<div><h4>How I responded</h4><p>{{ entry.response | escape }}</p></div>{% endif %}
-        <div><h4>Next step</h4><p>{{ entry.next | escape }}</p></div>
+        <div><h3>{% if entry.session == 'absent' %}Session note{% else %}What I worked on{% endif %}</h3><p>{{ entry.work | escape }}</p></div>
+        {% if entry.progress != empty and entry.progress %}<div><h3>Progress since last session</h3><p>{{ entry.progress | escape }}</p></div>{% endif %}
+        {% if entry.challenge != empty and entry.challenge %}<div><h3>What was difficult</h3><p>{{ entry.challenge | escape }}</p></div>{% endif %}
+        {% if entry.response != empty and entry.response %}<div><h3>How I responded</h3><p>{{ entry.response | escape }}</p></div>{% endif %}
+        <div><h3>Next step</h3><p>{{ entry.next | escape }}</p></div>
       </div>
       {% if entry.check != empty and entry.check %}<p class="self-check"><strong>Self-direction check:</strong> {{ entry.check | escape }}</p>{% endif %}
       {% if entry.images.size > 0 %}<div class="reflection-gallery" aria-label="Evidence for this entry">{% include reflection-images.html entry=entry %}</div>{% endif %}
     </article>
     {% endfor %}
     <details class="template-entry"><summary>Open the weekly reflection template</summary><div class="template-content"><div class="reflection-grid"><div><h3>What I worked on</h3><p>What did you try, learn, make, or complete? Include specific concepts.</p></div><div><h3>What was difficult</h3><p>Where did you slow down, get confused, or encounter an error?</p></div><div><h3>How I responded</h3><p>What strategies did you try? What worked, and what did not?</p></div><div><h3>Next step</h3><p>What is the first concrete action you will take next session?</p></div></div><p class="self-check"><strong>Self-direction check:</strong> Assess your focus honestly and compare it with your ManageBac score.</p></div></details>
-  </div></section>
+    </div>
+  </div>
 </main>
