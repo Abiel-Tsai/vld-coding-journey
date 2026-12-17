@@ -1,0 +1,21 @@
+<svg class="strand" viewBox="0 0 400 210" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id="spectrum">
+      <stop stop-color="#a78aff"/><stop offset=".48" stop-color="#749afa"/><stop offset="1" stop-color="#26c5db"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#spectrum)" stroke-width="1.2" stroke-linecap="round">
+    {% for i in (0..35) %}
+      {% assign y = i | times: 4 | plus: 35 %}
+      {% assign control = i | times: 5 %}
+      {% case page.key %}
+        {% when 'course-log' %}
+          <path pathLength="1" d="M8 {{ y }} C120 {{ 312 | minus: control }} 103 {{ control | minus: 90 }} 205 100 S328 {{ 210 | minus: y }} 392 {{ 210 | minus: y }}"/>
+        {% when 'learner-bio' %}
+          <path pathLength="1" d="M8 {{ y }} C140 {{ control | minus: 142 }} 274 {{ 352 | minus: control }} 392 {{ 210 | minus: y }}"/>
+        {% when 'evidence' %}
+          <path pathLength="1" d="M8 {{ 210 | minus: y }} C122 {{ control | minus: 98 }} 132 {{ 245 | minus: control }} 202 105 S286 {{ 315 | minus: control }} 392 {{ y }}"/>
+      {% endcase %}
+    {% endfor %}
+  </g>
+</svg>

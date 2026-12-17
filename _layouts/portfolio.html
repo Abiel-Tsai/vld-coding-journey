@@ -9,14 +9,21 @@
   <title>{{ page.title }} | My Coding Journey</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <style>{% include portfolio.css %}</style>
+  <style>
+    {% include portfolio.css %}
+    {% if page.key == 'reflections' or page.key == 'evidence' %}{% include viewer.css %}{% endif %}
+    {% include motion.css %}
+  </style>
   <script>
     try {
+      if (localStorage.getItem('vld-motion') === 'off') document.documentElement.dataset.motion = 'off';
       const preference = localStorage.getItem('vld-theme');
       if (preference === 'light' || preference === 'dark') document.documentElement.dataset.theme = preference;
     } catch {}
   </script>
   <script src="assets/site.js?v={{ site.time | date: '%s' }}" defer></script>
+  {% if page.key == 'reflections' or page.key == 'evidence' %}<script src="assets/viewer.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  {% if page.key == 'index' %}<script src="assets/history.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.key == 'write' %}<script src="assets/editor.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.key == 'index' %}<script src="assets/knot.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% if page.key == 'reflections' %}<script src="assets/journal.js?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
@@ -24,20 +31,26 @@
 <body class="{{ page.key }}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>VLD Coding</a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" aria-hidden="true"><path pathLength="1" d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>VLD Coding</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       {% assign keys = 'index,course-log,reflections,evidence,learner-bio' | split: ',' %}
       {% assign labels = 'Home,Course log,Reflections,Evidence,Learner bio' | split: ',' %}
       {% for key in keys %}<a href="{% if key == 'index' %}./{% else %}{{ key }}.html{% endif %}" {% if key == page.key %}aria-current="page"{% endif %}>{{ labels[forloop.index0] }}</a>{% endfor %}
     </nav>
+    <button class="motion-toggle" aria-label="Pause motion" title="Pause motion">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+        <path class="play" d="M7 4v16l13-8z"/>
+      </svg>
+    </button>
     <button class="theme-toggle" aria-label="Switch theme">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g>
         <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
       </svg>
     </button>
-  </div></header>
+  </div><div class="reading-progress" aria-hidden="true"></div></header>
   {{ content }}
   <footer class="wrap"><span>Virtual Learning &amp; Development · 2026–27</span><a href="write.html">Write a reflection ↗</a></footer>
 </body>

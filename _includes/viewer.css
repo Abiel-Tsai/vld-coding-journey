@@ -1,0 +1,46 @@
+.view-photo,.viewer-zoom{display:block;padding:0;border-radius:10px;cursor:zoom-in}
+.view-photo{position:relative;width:fit-content;max-width:100%;min-height:44px}
+.view-photo svg{
+  position:absolute;bottom:.75rem;right:.75rem;padding:7px;border-radius:50%;
+  color:white;background:#080a11cf;pointer-events:none
+}
+.view-photo.viewing{opacity:0;transition:none}
+.view-photo.wide{display:flex;align-items:center;gap:12px}
+.view-photo.wide img{max-width:calc(100% - 48px)}
+.view-photo.wide svg{position:static;flex:none;color:var(--text);background:var(--surface)}
+.view-photo:active,.viewer-zoom:active{transform:none}
+html:has(.photo-viewer[open]){overflow:hidden}
+.photo-viewer{
+  margin:auto;width:100%;height:100%;max-width:none;max-height:none;
+  border:0;padding:clamp(.75rem,2vw,2rem);overflow:hidden;
+  background:transparent;color:white;overscroll-behavior:contain
+}
+.photo-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.photo-viewer::backdrop{background:transparent}
+.photo-viewer.visible::backdrop{background:rgb(5 7 13 / 94%)}
+.viewer-controls{display:flex;justify-content:flex-end;gap:.6rem}
+.viewer-controls button{
+  display:grid;place-items:center;justify-self:end;width:44px;height:44px;
+  border-radius:50%;color:white;background:#ffffff1c
+}
+.viewer-controls button:hover{background:#ffffff38}
+.photo-viewer:has(.expanded) .plus{display:none}
+.photo-viewer :focus-visible{outline-color:#9dcaff}
+.viewer-stage{container-type:size;display:flex;min-width:0;overscroll-behavior:contain}
+.viewer-zoom{margin:auto;flex:none;width:min(100cqw,calc(100cqh * var(--ratio)));min-height:min(44px,100cqh)}
+.viewer-zoom img{display:block;width:100%;aspect-ratio:var(--ratio);border-radius:8px;transform-origin:top left}
+.viewer-stage.expanded{overflow:auto}
+.viewer-stage.expanded .viewer-zoom{width:var(--zoom-width);cursor:zoom-out}
+.viewer-caption{justify-self:center;max-height:18dvh;overflow:auto;text-align:center}
+.viewer-caption p{margin:0;color:inherit}
+.viewer-caption .image-source{margin-top:.5rem;color:#bbcae1}
+@media(hover:hover){
+  .view-photo:not(.wide,:hover,:focus-visible) svg{opacity:0;transform:scale(.75)}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=off]) .view-photo svg{transition:opacity .2s,transform .35s var(--ease)}
+  html:not([data-motion=off]) .photo-viewer::backdrop{transition:background-color .32s}
+  html:not([data-motion=off]) .photo-viewer :is(.viewer-caption,.viewer-controls){transition:opacity .24s,transform .4s var(--ease)}
+  html:not([data-motion=off]) .photo-viewer:not(.visible) :is(.viewer-caption,.viewer-controls){opacity:0;transform:translateY(8px)}
+}
+@media print{.photo-viewer[open],.view-photo svg{display:none}.view-photo.viewing{opacity:1}}

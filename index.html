@@ -5,22 +5,47 @@ title: Home
 description: "A year-long record of my progress learning to code through Virtual Learning and Development."
 ---
 <main id="main">
+  {% assign notes = site.data.reflections | sort %}
   <section class="wrap hero">
     <div class="hero-copy">
       <div class="eyebrow">Independent study · 2026–27</div>
-      <h1>My coding<br><em>journey.</em></h1>
+      <h1><span><span>My coding</span></span> <span><em>journey.</em></span></h1>
       <p>My notes on solving problems, getting stuck, and trying again on ZeroJudge and AtCoder.</p>
       <a class="button primary" href="reflections.html">Read reflections <span aria-hidden="true">→</span></a>
     </div>
     <div class="art" aria-hidden="true"><canvas id="knot" width="900" height="900"></canvas></div>
   </section>
-  <section class="wrap recent">
-    <div class="section-head"><h2>Latest reflections</h2><a href="reflections.html">View all →</a></div>
-    {% assign notes = site.data.reflections | sort %}
-    {% for item in notes reversed %}
-      {% if forloop.index > 3 %}{% break %}{% endif %}
-      {% assign note = item[1] %}
-      <a class="row" href="reflections.html#entry-{{ item[0] | escape }}"><time>{{ note.date | date: "%b %d, %Y" }}</time><strong>{{ note.title | escape }}</strong><span aria-hidden="true">↗</span></a>
-    {% endfor %}
+  {% if notes.size > 0 %}
+  <section class="wrap recent" id="timeline" aria-labelledby="timeline-title">
+    <div class="section-head"><h2 id="timeline-title">Reflection timeline</h2><a href="reflections.html">All {{ notes.size }} entries ↗</a></div>
+    <div class="scrubber" hidden>
+      <button type="button" aria-label="Older reflection">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <div class="range">
+        <div class="track" aria-hidden="true">
+          <div class="elapsed"></div>
+          {% for item in notes %}<i></i>{% endfor %}
+          <div class="handle"></div>
+        </div>
+        <div class="range-labels" aria-hidden="true"><span>{{ notes.first[1].date | date: "%b %-d" }}</span><span>{{ notes.last[1].date | date: "%b %-d" }}</span></div>
+        <span class="range-hint" aria-hidden="true"></span>
+        <input type="range" autocomplete="off" min="0" max="{{ notes.size | minus: 1 }}" value="{{ notes.size | minus: 1 }}" aria-label="Reflection by date">
+      </div>
+      <button type="button" aria-label="Newer reflection">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="previews">
+      {% for item in notes reversed %}
+        {% assign note = item[1] %}
+        <a class="preview" href="reflections.html#entry-{{ item[0] | escape }}">
+          <time datetime="{{ note.date | escape }}">{{ note.date | date: "%b %-d, %Y" }}</time>
+          <div><h3>{{ note.title | escape }}</h3><p>{{ note.work | truncate: 225 | escape }}</p></div>
+          <span aria-hidden="true">↗</span>
+        </a>
+      {% endfor %}
+    </div>
   </section>
+  {% endif %}
 </main>

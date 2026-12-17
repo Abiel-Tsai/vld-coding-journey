@@ -26,10 +26,21 @@
       status.textContent = 'Your saved draft is restored. Check the journal to see whether you already published it.';
     }
   } catch { status.textContent = 'Browser storage is unavailable. Download a backup before leaving.'; }
+  const meter = document.querySelector('.draft-meter');
+  function updateMeter() {
+    const required = [...form.querySelectorAll('[required]')];
+    const count = required.filter(input => input.value.trim() && input.validity.valid).length;
+    meter.hidden = false;
+    meter.querySelector('circle:last-child').style.strokeDashoffset = 100 - count * 100 / required.length;
+    const text = count === required.length ? 'Ready to prepare' : count + ' of ' + required.length + ' required fields complete';
+    const label = meter.querySelector('span');
+    if (label.textContent !== text) label.textContent = text;
+  }
   function sessionRules() {
     const absent = form.elements.session.value === 'absent';
     for (const field of ['challenge','response','check']) form.elements[field].required = !absent;
     document.querySelector('#absence-help').hidden = !absent;
+    updateMeter();
   }
   function entry() { return {...Object.fromEntries(fields.map(field => [field,form.elements[field].value.trim()])),images:images.map(image=>({...image,alt:image.caption.trim()}))}; }
   const filename = () => `${form.elements.date.value || today}-${id}.json`;
@@ -58,6 +69,7 @@
       remove.addEventListener('click',()=>{images.splice(index,1);renderImages();save();imageStatus.textContent='Image removed from the draft.';imageInput.focus();});
       card.append(remove);imageList.append(card);
     });
+    updateMeter();
   }
   async function compress(file) {
     if (!['image/png','image/jpeg','image/webp'].includes(file.type)) throw new Error('Choose a PNG, JPG, or WebP image.');
@@ -103,7 +115,7 @@
     document.querySelector('#entry-filename').textContent=prepared.name;
     document.querySelector('#entry-summary').textContent=`${entry().title} · ${entry().date} · ${images.length} image${images.length===1?'':'s'}`;
     document.querySelector('#publish-status').textContent='Ready to download. Your entry has not been published yet.';
-    panel.hidden=false;panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+    panel.hidden=false;panel.scrollIntoView({behavior:window.motionEnabled()?'smooth':'instant',block:'start'});
     document.querySelector('#download-entry').focus({preventScroll:true});
   });
   function download(content,name){

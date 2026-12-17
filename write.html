@@ -6,7 +6,14 @@ description: "Write about a coding session and attach evidence."
 ---
 <main id="main" class="page-main editor-main">
   <header class="page-heading"><p class="eyebrow"><a href="reflections.html">← Back to journal</a></p><h1>Write a reflection</h1><p>Start with what happened. A useful reflection can be a few honest sentences.</p></header>
-  <div class="editor-layout"><aside class="editor-note"><h2>From draft to journal</h2><p>Write your reflection and attach any evidence. Your draft saves in this browser.</p><p>When it’s ready, download the entry file. It contains your writing and images together. Upload that file to GitHub as <strong>Abiel-Tsai</strong>, then commit to <strong>main</strong>.</p><p>After GitHub finishes publishing, your entry appears in the journal and its images appear on the Evidence page. This usually takes a few minutes. Only accounts with repository write access can publish.</p><p>Crop screenshots to remove private information before attaching them. Published entries and images are public.</p><details><summary>Missed a session?</summary><p>Record the date you missed and say you were absent. Describe any work outside class only if you did it. Finish with a specific plan for your next session.</p></details></aside>
+  <div class="editor-layout"><aside class="editor-note">
+    <div class="draft-meter" hidden>
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="15"/><circle pathLength="100" cx="18" cy="18" r="15"/>
+      </svg>
+      <span></span>
+    </div>
+    <h2>From draft to journal</h2><p>Write your reflection and attach any evidence. Your draft saves in this browser.</p><p>When it’s ready, download the entry file. It contains your writing and images together. Upload that file to GitHub as <strong>Abiel-Tsai</strong>, then commit to <strong>main</strong>.</p><p>After GitHub finishes publishing, your entry appears in the journal and its images appear on the Evidence page. This usually takes a few minutes. Only accounts with repository write access can publish.</p><p>Crop screenshots to remove private information before attaching them. Published entries and images are public.</p><details><summary>Missed a session?</summary><p>Record the date you missed and say you were absent. Describe any work outside class only if you did it. Finish with a specific plan for your next session.</p></details></aside>
   <form id="reflection-form">
     <div class="editor-row"><label>Entry title<input name="title" required maxlength="120" placeholder="What clicked today?" autocomplete="off"></label><label>Date<input name="date" type="date" required></label></div>
     <label>Session type<select name="session"><option value="practice">Learning session</option><option value="absent">Absent / missed session</option></select></label>
